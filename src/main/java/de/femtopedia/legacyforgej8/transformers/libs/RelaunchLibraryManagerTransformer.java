@@ -8,8 +8,26 @@ import nilloader.api.lib.mini.annotation.Patch;
 @Patch.Class("cpw.mods.fml.relauncher.RelaunchLibraryManager")
 public class RelaunchLibraryManagerTransformer extends MiniPlusTransformer {
 
+    @Patch.Method.Optional // does not exist in newer Forge versions
     @Patch.Method("downloadFile(Ljava/io/File;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V")
-    public void increaseTimeouts(PatchContext ctx) {
+    public void increaseTimeoutsNew(PatchContext ctx) {
+        while (true) {
+            SearchResult res = ctx.search(
+                    SIPUSH(5000)
+            );
+            if (!res.isSuccessful()) break;
+            res.jumpAfter();
+
+            ctx.add(
+                    POP(),
+                    SIPUSH(30000)
+            );
+        }
+    }
+
+    @Patch.Method.Optional // this was used in old 1.3.x Forge versions
+    @Patch.Method("downloadFile(Ljava/io/File;Ljava/lang/String;)V")
+    public void increaseTimeoutsOld(PatchContext ctx) {
         while (true) {
             SearchResult res = ctx.search(
                     SIPUSH(5000)
