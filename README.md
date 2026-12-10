@@ -1,6 +1,6 @@
 # LegacyForgeJ8
 
-Nilmod enabling Forge on Legacy Minecraft (1.3.2 up to 1.7.10) to load mods compiled with Java 8 properly.
+Nilmod enabling Forge on Legacy Minecraft (1.3.1 up to 1.7.10) to load mods compiled with Java 8 properly.
 
 ## Current fixes
 
@@ -16,7 +16,7 @@ Nilmod enabling Forge on Legacy Minecraft (1.3.2 up to 1.7.10) to load mods comp
 - Increase hardcoded download limits
 - Fix a few other probable crashes with unknown/invalid class files
 
-## Installing in Minecraft 1.6+
+## Installation
 
 In Minecraft 1.6, library management has changed with the new launcher. For this reason, LegacyForgeJ8 cannot just replace the libraries in runtime. It needs your help. **Older versions of Minecraft do not need this special treatment!**  
 For this, read the following additional setup instructions carefully. Depending on which launcher you use for Minecraft (or whether you want to use the mod on a server), the instructions will differ a bit. I highly recommend Prism Launcher since it is much easier to deal with than the clunky Vanilla Launcher.
